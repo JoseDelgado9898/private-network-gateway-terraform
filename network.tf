@@ -7,6 +7,10 @@ resource "aws_subnet" "gateway" {
   cidr_block              = var.gateway_subnet_cidr
   availability_zone       = var.availability_zone
   map_public_ip_on_launch = false
+
+  tags = {
+    Name = var.subnet_name
+  }
 }
 
 resource "aws_route_table_association" "gateway" {

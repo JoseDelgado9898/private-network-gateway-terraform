@@ -56,6 +56,11 @@ variable "gateway_name" {
   type        = string
 }
 
+variable "subnet_name" {
+  description = "Name of the gateway subnet, shown as its Name tag in AWS."
+  type        = string
+}
+
 variable "route_table_id" {
   description = "Optional route table to associate with the gateway subnet. Null leaves the subnet on the VPC main route table."
   type        = string

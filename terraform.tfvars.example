@@ -14,6 +14,7 @@ availability_zone = "us-east-1d"
 name_prefix   = "png"
 iam_role_name = "png-databricks-cross-account"
 gateway_name  = "png-gateway"
+subnet_name   = "png-gateway-subnet"
 
 # DNS names to route through the gateway. At least one is required.
 destinations = ["app.example.internal"]
