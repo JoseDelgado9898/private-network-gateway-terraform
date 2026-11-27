@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars (gitignored) and replace the placeholder values.
+# Do NOT put credentials here. Export DATABRICKS_CLIENT_ID, DATABRICKS_CLIENT_SECRET,
+# and your AWS credentials in your shell instead.
+
+databricks_account_id = "00000000-0000-0000-0000-000000000000"
+aws_region            = "us-east-1"
+vpc_id                = "vpc-0123456789abcdef0"
+
+# Dedicated gateway subnet: /28 or larger, inside the VPC CIDR and not overlapping other subnets.
+gateway_subnet_cidr = "10.0.1.0/28"
+# Must be an AZ that Databricks supports for the preview. Check your account's AZ mapping.
+availability_zone = "us-east-1d"
+
+name_prefix   = "png"
+iam_role_name = "png-databricks-cross-account"
+gateway_name  = "png-gateway"
+
+# DNS names to route through the gateway. At least one is required.
+destinations = ["app.example.internal"]
+
+# NCC: looked up by name by default. Set create_ncc = true to create it.
+ncc_name   = "my-ncc"
+create_ncc = false
+
+# Optional: associate the gateway subnet with a route table that routes to your destinations.
+# route_table_id = "rtb-0123456789abcdef0"
+
+# Optional: attach existing workspaces to the NCC. Binding replaces any existing NCC attachment.
+# workspace_ids = ["1234567890123456"]
